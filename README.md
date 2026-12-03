@@ -102,6 +102,8 @@ Made by [EnderNoch](https://github.com/EnderNoch) (Atypical Maker) · part of
 
 ## Po polsku
 
+*[In English above.](#user-content-screen-light-światło-ekranu)*
+
 **Światło ekranu** to lampa doświetlająca z ekranu Maca, do rozmów wideo i zdjęć. Ustawiasz
 jasność i kolor, klikasz **Światło** — cały ekran świeci tym kolorem, a podświetlenie idzie na
 wybrany poziom. Dowolny klawisz albo kliknięcie gasi światło i przywraca poprzednią jasność.
