@@ -133,16 +133,25 @@ Ustawieniach systemowych → Ogólne → Język i region; nazwa aplikacji też s
 ta aplikacja działała w innym języku, dodaj ją w **Ustawieniach systemowych → Ogólne → Język i
 region → Aplikacje**.
 
+Bahasa Indonesia, Bahasa Melayu, Català, Čeština, Dansk, Deutsch, Eesti, English, Español, Français, Hrvatski, Íslenska, Italiano, Latviešu, Lietuvių, Magyar, Nederlands, Norsk, Polski, Português, Română, Slovenčina, Slovenščina, Suomi, Svenska, Tiếng Việt, Türkçe, Ελληνικά, Беларуская, Български, Русский, Српски, Українська, עברית, العربية, فارسی, हिन्दी, বাংলা, ไทย, 한국어, 日本語, 简体中文, 繁體中文.
+
 ### Pobieranie i instalacja
 
 1. Pobierz [Screen-Light.zip](https://github.com/EnderNoch/Screen-Light/releases/latest/download/Screen-Light.zip).
 2. Otwórz plik zip.
 3. Przeciągnij **Screen Light.app** do folderu Aplikacje.
 
-Wymaga macOS 26 lub nowszego na Macu z procesorem Apple. Przy pierwszym uruchomieniu macOS
-zablokuje aplikację, bo nie jest notaryzowana: kliknij ją dwukrotnie, zamknij ostrzeżenie,
-otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół i kliknij
-**Otwórz mimo to**. Wystarczy raz.
+Wymaga macOS 26 lub nowszego na Macu z procesorem Apple.
+
+#### Pierwsze uruchomienie
+
+Aplikacja nie jest notaryzowana przez Apple, więc za pierwszym razem macOS ją blokuje:
+
+1. Kliknij dwukrotnie **Screen Light.app**: pojawi się ostrzeżenie, zamknij je.
+2. Otwórz **Ustawienia systemowe → Prywatność i ochrona**.
+3. Przewiń w dół do komunikatu o Screen Light i kliknij **Otwórz mimo to**.
+
+Wystarczy zrobić to raz.
 
 ### Co potrafi
 
@@ -155,14 +164,42 @@ otwórz **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół i 
 - **Kolory** — biały, ciepły, różowy, chłodny albo dowolny z systemowego panelu kolorów.
 - **Pasek menu** — jasność, kolory i oba rodzaje światła pod ręką (zrzuty panelu wyżej); ikonę chowa się w
   Ustawieniach systemowych → Pasek menu → Pozwalaj na pasku menu.
-- **Wszystko z systemu** — język, jasny i ciemny wygląd, kolor akcentu, suwak Liquid Glass i styl
-  ikony; zmiany w Ustawieniach widać od razu.
+- **Wszystko z systemu** — język (43 języki), jasny i ciemny wygląd, kolor akcentu, suwak Liquid
+  Glass i styl ikony (Domyślny, Ciemny, Przezroczysty, Zabarwiony). Aplikacja nie ma własnych
+  przełączników tam, gdzie system już ma swój, a zmiany w Ustawieniach widać od razu.
 - **Otwiera się przy logowaniu** od pierwszego uruchomienia; wyłączasz w Ustawieniach
   systemowych → Ogólne → Rzeczy otwierane podczas logowania.
 
+Samego światła nie widać na zrzutach ekranu, tak samo jak systemowego Edge Light.
+
+### Budowanie ze źródeł
+
+Wymaga Xcode (dla `actool`, który buduje ikonę):
+
+```bash
+./build.sh
+```
+
+Skrypt kompiluje `Sources/`, buduje ikonę z warstw `ScreenLight.icon`, podpisuje aplikację ad hoc,
+odświeża `Screen-Light.zip` i instaluje aplikację w `/Applications` (działająca kopia jest
+zamykana, a nowa otwierana).
+
+| Część | Plik |
+| --- | --- |
+| Aplikacja, okno i pasek menu (SwiftUI `Window` + `MenuBarExtra`) | `Sources/ScreenLightApp.swift` |
+| Ustawienia (`@Observable`, UserDefaults), kolor akcentu systemu, otwieranie przy logowaniu (`SMAppService`) | `Sources/Model.swift` |
+| Podświetlenie, okna światła, Edge Light, Photo Booth | `Sources/Light.swift` |
+| Okno i panel na pasku menu | `Sources/Views.swift` |
+| Tłumaczenia (nazwa aplikacji w każdym języku jest w `build.sh`) | `Sources/Strings.swift` |
+| Ikona z Icon Composera | `ScreenLight.icon` |
+
+Podświetlenie jest ustawiane przez prywatny framework `DisplayServices` (Apple silicon nie ma do
+tego publicznego API) i działa na wbudowany ekran; zewnętrzne monitory świecą tylko obrazem.
+
 ### Licencja
 
-Wszelkie prawa zastrzeżone — patrz [LICENSE](LICENSE). Aplikację wolno pobrać i używać; kodu nie
+Wszelkie prawa zastrzeżone, zobacz [LICENSE](LICENSE). Aplikację wolno pobrać i używać; kodu nie
 wolno kopiować, rozpowszechniać, zmieniać ani używać do trenowania modeli AI.
 
-Autor: [EnderNoch](https://github.com/EnderNoch) (Atypical Maker).
+Zrobił [EnderNoch](https://github.com/EnderNoch) (Atypical Maker) · część
+[Mac Apps](https://github.com/EnderNoch/Mac-Apps).
