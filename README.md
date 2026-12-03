@@ -4,7 +4,7 @@ A fill light made of your Mac's screen, for video calls and photos. Pick a brigh
 color, click **Light**, and the whole screen glows in that color while the backlight goes to the
 level you chose. Any key or click turns it off and brings the old brightness back.
 
-*[Po polsku niżej.](#po-polsku)*
+*[Po polsku niżej.](#user-content-po-polsku)*
 
 <p>
   <img src="Screenshots/en-light.jpg" width="260" alt="Screen Light, light appearance">
@@ -16,7 +16,7 @@ level you chose. Any key or click turns it off and brings the old brightness bac
 </p>
 
 *The window and the menu bar panel, in light and dark. The app speaks 43 languages and follows
-the system's; more looks (accent colors, tinted glass) are in the [Polish section](#po-polsku).*
+the system's; more looks (accent colors, tinted glass) are in the [Polish section](#user-content-po-polsku).*
 
 ## Download and install
 
