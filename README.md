@@ -96,7 +96,7 @@ All rights reserved — see [LICENSE](LICENSE). You may download and use the app
 be copied, redistributed, modified or used to train AI models.
 
 Made by [EnderNoch](https://github.com/EnderNoch) (Atypical Maker) · part of
-[Atypical Maker Mac Apps](https://github.com/EnderNoch/Atypical-Maker-Mac-Apps).
+[Mac Apps](https://github.com/EnderNoch/Mac-Apps).
 
 ---
 
